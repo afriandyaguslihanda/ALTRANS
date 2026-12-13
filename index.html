@@ -14,9 +14,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/jakarta.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/roadrage.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=urbanite">
+  <link rel="stylesheet" href="style.css?v=ulasan">
   <noscript><style>.trip,.filters{display:none}.reservation{text-align:center;margin-top:16px}</style></noscript>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=ulasan" defer></script>
   <script src="pegunungan.js" defer></script>
   <script type="application/ld+json">
   {
@@ -47,6 +47,9 @@
 <symbol id="i-car" viewBox="0 0 24 24"><path d="m4.5 10 1.56-4.27A2.5 2.5 0 0 1 8.41 4h7.18a2.5 2.5 0 0 1 2.35 1.73L19.5 10m-15 0 1-.5h13l1 .5M5 10l-2.25 2.19A2.1 2.1 0 0 0 2 13.8V19a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-5.2a2.1 2.1 0 0 0-.75-1.61L19 10M2 9h2m16 0h2M6 14h2m8 0h2"/></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M7.4 2v5m9.2-5v5M3.5 10H21m-13.6 4h.2m4.2 0h.2m4.3 0h.2m-9.1 3.5h.2m4.2 0h.2"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6.8V12l3.6 2.3"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="5" y="4" width="5" height="16" rx="1.25"/><rect x="14" y="4" width="5" height="16" rx="1.25"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 4.6c0-1.1 1.1-1.7 2-1.1l12 7.4c.85.53.85 1.67 0 2.2L8 20.5c-.9.6-2-.02-2-1.1Z"/></symbol>
+<symbol id="i-quote" viewBox="0 0 40 30" fill="currentColor" stroke="none"><path d="M.5 28 4.3 13 13.7 2h7.7l-8 11.6h4.9L14.7 28zm19 0 3.8-15 9.4-11H40l-7.6 11.6h4.9L33.7 28z"/></symbol>
 <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="2.2"/><path d="M2.75 11c5.85-3 12.65-3 18.5 0M3 13a9 9 0 0 1 7.4 8M21 13a9 9 0 0 0-7.4 8"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21V19a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v2"/></symbol>
@@ -127,6 +130,7 @@
               <span class="trip-data"><span class="field-name">Layanan</span><select id="service" name="service" aria-label="Jenis layanan">
               <option data-label="Lepas kunci">Lepas kunci</option>
               <option data-label="Dengan sopir">Dengan sopir</option>
+              <option id="service-all-in" data-label="All-in">All-in (driver + BBM)</option>
               <option data-label="Bandara">Antar jemput bandara</option>
               <option data-label="City tour">City tour</option>
               <option data-label="Paket wisata">Paket wisata</option>
@@ -320,7 +324,7 @@
           <div class="service-column">
           <details name="services">
             <summary><span class="service-icon"><svg class="icon icon-wheel" aria-hidden="true"><use href="#i-wheel"/></svg></span><span>Sewa mobil dengan sopir</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div><p>Tentukan titik jemput, rute, dan jumlah penumpang. Kami akan menyiapkan penawaran sewa dengan sopir sesuai perjalanan Anda.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20dengan%20sopir.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
+            <div><p>Pilih sewa dengan sopir atau paket all-in yang sudah termasuk driver dan BBM. Beri tahu kami titik jemput, tujuan, dan tanggal perjalanan untuk mendapatkan penawaran.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20sewa%20mobil%20dengan%20sopir.%20Berapa%20tarif%20sewa%20dengan%20sopir%20dan%20tarif%20paket%20all-in%20termasuk%20BBM%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
           </details>
           <details name="services">
             <summary><span class="service-icon"><svg class="icon icon-city" aria-hidden="true"><use href="#i-city"/></svg></span><span>City tour</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -341,38 +345,151 @@
           </div>
         </div>
       </div>
+      <aside class="driver-offer" aria-labelledby="driver-title">
+        <div class="driver-badge" aria-hidden="true"><svg class="icon icon-wheel" aria-hidden="true"><use href="#i-wheel"/></svg></div>
+        <div class="driver-copy">
+          <h3 id="driver-title">Sewa mobil <em>all-in</em></h3>
+          <p>Kru AL Trans yang berpengalaman siap menjemput dan mengantar kamu ke tujuan. Paket ini sudah termasuk <strong>driver dan BBM</strong>.</p>
+        </div>
+        <a class="btn primary" id="driver-quote" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20sewa%20mobil%20dengan%20paket%20all-in%20(driver%20%2B%20BBM).%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya harga all-in</a>
+      </aside>
     </div>
     <dialog class="poster-dialog" id="poster" aria-label="Poster layanan AL Trans">
       <form method="dialog"><button aria-label="Tutup poster" autofocus><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg></button></form>
       <img src="assets/layanan-al-trans.webp" width="1254" height="1254" alt="Poster delapan layanan AL Trans Sewa Mobil Purworejo, WhatsApp 081228541885">
     </dialog>
   </section>
-  <section class="reviews section wrap" id="ulasan" aria-labelledby="review-title">
-    <div class="section-head">
+  <section class="reviews section" id="ulasan" aria-labelledby="review-title">
+    <div class="section-head wrap">
       <div>
-        <div class="eyebrow">Ulasan Google</div>
+        <div class="eyebrow">Cerita perjalanan</div>
         <h2 id="review-title">Kata <em>pelanggan</em></h2>
       </div>
-      <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=AL+TRANS+SEWA+MOBIL+PURWOREJO&amp;query_place_id=ChIJp9BbUQDBei4RM4mM9Hs95jA" target="_blank" rel="noopener noreferrer" aria-label="4,9 dari 5 berdasarkan 62 ulasan di Google Maps">
-        <svg class="icon icon-google" aria-hidden="true"><use href="#i-google"/></svg><strong>4,9</strong><span class="stars" aria-hidden="true"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span><span>62 ulasan</span>
-      </a>
+      <div class="review-tools">
+        <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=AL+TRANS+SEWA+MOBIL+PURWOREJO&amp;query_place_id=ChIJp9BbUQDBei4RM4mM9Hs95jA" target="_blank" rel="noopener noreferrer" aria-label="4,9 dari 5 berdasarkan 62 ulasan di Google Maps">
+          <svg class="icon icon-google" aria-hidden="true"><use href="#i-google"/></svg><strong>4,9</strong><span class="stars" aria-hidden="true"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span><span>62 ulasan</span>
+        </a>
+        <button class="review-toggle" type="button" aria-controls="review-window" aria-label="Jeda gerakan testimoni" hidden>
+          <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg><span>Jeda</span>
+        </button>
+      </div>
     </div>
-    <div class="notes">
-      <figure>
-        <span class="stars" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
-        <blockquote>“mobil bersih dan nyaman, admin fast respon.”</blockquote>
-        <figcaption>Ganang Ragil</figcaption>
-      </figure>
-      <figure>
-        <span class="stars" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
-        <blockquote>“Driver-nya juga sangat ramah, komunikatif, dan paham rute dengan baik.”</blockquote>
-        <figcaption>kris hard</figcaption>
-      </figure>
-      <figure>
-        <span class="stars" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
-        <blockquote>“pelayanan owner-nya ramah, mobilnya beragam, harga juga cocok.”</blockquote>
-        <figcaption>haliza Putri</figcaption>
-      </figure>
+    <p class="sr-only" id="review-help">Geser ke samping atau gunakan tombol panah kiri dan kanan untuk membaca testimoni.</p>
+    <div class="review-window" id="review-window" role="group" aria-label="Testimoni pelanggan" aria-describedby="review-help" tabindex="0">
+      <div class="review-track">
+        <div class="notes">
+          <figure class="review">
+            <div class="review-top">
+              <svg class="icon icon-quote" aria-hidden="true"><use href="#i-quote"/></svg>
+              <span class="stars" role="img" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
+            </div>
+            <blockquote>Driver-nya juga sangat ramah, komunikatif, dan paham rute dengan baik.</blockquote>
+            <figcaption>
+              <span class="monogram" aria-hidden="true">KH</span>
+              <span>Kris Hard<small><svg class="icon icon-google" aria-hidden="true"><use href="#i-google"/></svg>Google Maps</small></span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review-top">
+              <svg class="icon icon-quote" aria-hidden="true"><use href="#i-quote"/></svg>
+              <span class="stars" role="img" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
+            </div>
+            <blockquote>Unitnya benar-benar bersih, wangi, dan mesinnya halus banget, siap untuk perjalanan jauh.</blockquote>
+            <figcaption>
+              <span class="monogram" aria-hidden="true">MD</span>
+              <span>Muhammad Daffa<small><svg class="icon icon-google" aria-hidden="true"><use href="#i-google"/></svg>Google Maps</small></span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review-top">
+              <svg class="icon icon-quote" aria-hidden="true"><use href="#i-quote"/></svg>
+              <span class="stars" role="img" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
+            </div>
+            <blockquote>Mobil bersih dan nyaman, admin fast respon.</blockquote>
+            <figcaption>
+              <span class="monogram" aria-hidden="true">GR</span>
+              <span>Ganang Ragil<small><svg class="icon icon-google" aria-hidden="true"><use href="#i-google"/></svg>Google Maps</small></span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review-top">
+              <svg class="icon icon-quote" aria-hidden="true"><use href="#i-quote"/></svg>
+              <span class="review-stripes" aria-hidden="true"></span>
+            </div>
+            <blockquote>Harga Terjangkau, thx gan.</blockquote>
+            <figcaption>
+              <span class="monogram" aria-hidden="true">H</span>
+              <span>Hafiz<small><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>Situs AL Trans</small></span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review-top">
+              <svg class="icon icon-quote" aria-hidden="true"><use href="#i-quote"/></svg>
+              <span class="stars" role="img" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
+            </div>
+            <blockquote>Mobil sehat, dan sangat membantu selama kegiatan saya di Purworejo kota.</blockquote>
+            <figcaption>
+              <span class="monogram" aria-hidden="true">TM</span>
+              <span>Tomy Maz KS<small><svg class="icon icon-google" aria-hidden="true"><use href="#i-google"/></svg>Google Maps</small></span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review-top">
+              <svg class="icon icon-quote" aria-hidden="true"><use href="#i-quote"/></svg>
+              <span class="review-stripes" aria-hidden="true"></span>
+            </div>
+            <blockquote>Admin fast respon, mantap!</blockquote>
+            <figcaption>
+              <span class="monogram" aria-hidden="true">S</span>
+              <span>Sari<small><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>Situs AL Trans</small></span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review-top">
+              <svg class="icon icon-quote" aria-hidden="true"><use href="#i-quote"/></svg>
+              <span class="stars" role="img" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
+            </div>
+            <blockquote>Pelayanan owner-nya ramah, mobilnya beragam, harga juga cocok.</blockquote>
+            <figcaption>
+              <span class="monogram" aria-hidden="true">HP</span>
+              <span>Haliza Putri<small><svg class="icon icon-google" aria-hidden="true"><use href="#i-google"/></svg>Google Maps</small></span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review-top">
+              <svg class="icon icon-quote" aria-hidden="true"><use href="#i-quote"/></svg>
+              <span class="review-stripes" aria-hidden="true"></span>
+            </div>
+            <blockquote>Sangat direkomendasikan.</blockquote>
+            <figcaption>
+              <span class="monogram" aria-hidden="true">B</span>
+              <span>Bowo<small><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>Situs AL Trans</small></span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review-top">
+              <svg class="icon icon-quote" aria-hidden="true"><use href="#i-quote"/></svg>
+              <span class="stars" role="img" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
+            </div>
+            <blockquote>Siap melayani antar jemput berbagai tujuan dalam dan luar kota.</blockquote>
+            <figcaption>
+              <span class="monogram" aria-hidden="true">S</span>
+              <span>Supriyono 185<small><svg class="icon icon-google" aria-hidden="true"><use href="#i-google"/></svg>Google Maps</small></span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review-top">
+              <svg class="icon icon-quote" aria-hidden="true"><use href="#i-quote"/></svg>
+              <span class="review-stripes" aria-hidden="true"></span>
+            </div>
+            <blockquote>Mobil bersih &amp; nyaman.</blockquote>
+            <figcaption>
+              <span class="monogram" aria-hidden="true">B</span>
+              <span>Budi<small><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>Situs AL Trans</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
   <section class="contact section" id="lokasi" aria-labelledby="contact-title">

@@ -87,6 +87,8 @@ const calendar = new Intl.DateTimeFormat('sv-SE', {
   day:'2-digit', month:'2-digit', year:'numeric', timeZone:zone
 });
 const buttons = document.querySelectorAll('a[data-car]');
+const driverQuote = document.getElementById('driver-quote');
+const allInService = document.getElementById('service-all-in');
 const selects = [...form.querySelectorAll('select')];
 const vehiclesById = new Map([...unit.options].map(opt => [opt.value, opt.textContent.trim()]));
 selects.forEach(select => {
@@ -104,12 +106,12 @@ function refreshCalendar() {
 function formattedDate() {
   return date.value ? displayDate.format(new Date(date.value + 'T12:00:00+07:00')) : '';
 }
-function whatsappUrl(id, direct = false) {
+function whatsappUrl(id, direct = false, packageName = service.value) {
   const model = id ? vehiclesById.get(id) : 'mobil';
   const text = ['Halo AL Trans, saya ingin menyewa ' + model + ' di Purworejo.'];
   if (date.value) text.push('Tanggal sewa: ' + formattedDate());
   if (!direct || date.value || duration.selectedIndex !== 0) text.push((['Sekali jalan', 'Pulang pergi'].includes(duration.value) ? 'Rute: ' : 'Durasi: ') + duration.value);
-  if (!direct || date.value || duration.selectedIndex !== 0 || service.selectedIndex !== 0 || unit.value === id) text.push('Layanan: ' + service.value);
+  if (!direct || date.value || duration.selectedIndex !== 0 || service.selectedIndex !== 0 || unit.value === id) text.push('Layanan: ' + packageName);
   text.push('', 'Boleh minta info ketersediaan dan total biayanya? Terima kasih.');
   return form.action + '?text=' + encodeURIComponent(text.join('\n'));
 }
@@ -126,6 +128,7 @@ function updateOptions() {
   });
   dateLabel.textContent = formattedDate() || 'Pilih tanggal';
   buttons.forEach(link => { link.href = whatsappUrl(link.dataset.car, true); });
+  driverQuote.href = whatsappUrl(unit.value, false, allInService.value);
 }
 date.addEventListener('focus', refreshCalendar);
 date.addEventListener('click', () => {
@@ -167,3 +170,158 @@ if (poster.showModal) {
   });
 }
 
+// One accessible set of testimonials, plus a visual copy to close the loop.
+// Keep the native horizontal scroller when Web Animations isn't available.
+function startReviews() {
+  const viewport = document.getElementById('review-window');
+  const track = viewport.querySelector('.review-track');
+  const row = track.querySelector('.notes');
+  const control = document.querySelector('.review-toggle');
+  if (!track.animate || !window.ResizeObserver || row.children.length < 2) return;
+
+  const duplicate = row.cloneNode(true);
+  duplicate.setAttribute('aria-hidden', 'true');
+  duplicate.inert = true;
+  track.append(duplicate);
+  viewport.classList.add('running');
+  control.hidden = false;
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  let visible = true;
+  let hovering = false;
+  let drag = null;
+  let animation, period, stride, inset, compact;
+  const count = row.children.length;
+  const wrap = n => ((n % period) + period) % period;
+
+  function playState() {
+    if (!animation) return;
+    if (paused || hovering || drag || !visible || document.hidden) animation.pause();
+    else animation.play();
+  }
+  function setPaused(value) {
+    paused = value;
+    control.toggleAttribute('data-paused', paused);
+    control.setAttribute('aria-label', paused ? 'Putar testimoni' : 'Jeda gerakan testimoni');
+    control.querySelector('span').textContent = paused ? 'Putar' : 'Jeda';
+    playState();
+  }
+  // Keep one card before the first aligned position, including at the seam.
+  function cardPosition() {
+    return (viewport.getBoundingClientRect().left + inset - track.getBoundingClientRect().left) / stride;
+  }
+  function positionAt(card) {
+    animation.currentTime = wrap((card - 1)*stride);
+  }
+  function sizeRow() {
+    const previous = animation ? cardPosition() : 0;
+    animation?.cancel();
+    period = row.getBoundingClientRect().width;
+    if (!period) return;
+    stride = period / count;
+    const cardWidth = row.firstElementChild.getBoundingClientRect().width;
+    const width = viewport.clientWidth;
+    const columns = Math.max(1, Math.min(3, Math.floor((width + stride - cardWidth) / stride)));
+    inset = (width - (columns-1)*stride - cardWidth)/2;
+    compact = columns === 1;
+    const frame = (card, offset) => ({
+      transform: 'translate3d(' + (inset - (card+1)*stride) + 'px,0,0)', offset
+    });
+    const frames = [];
+    if (compact) {
+      // On a phone, hold one full quote for four seconds before sliding left.
+      for (let i=0; i<count; i++) {
+        frames.push(frame(i, i/count), {
+          ...frame(i, (i+.72)/count), easing:'cubic-bezier(.4,0,.2,1)'
+        });
+      }
+    } else {
+      frames.push(frame(0,0));
+    }
+    frames.push(frame(count,1));
+    animation = track.animate(frames,{duration:period, iterations:Infinity});
+    animation.playbackRate = compact ? stride/5600 : .032;
+    positionAt(compact ? Math.round(previous) : previous);
+    playState();
+  }
+  function align(step = 0) {
+    positionAt(Math.round(cardPosition()) + step);
+  }
+
+  control.addEventListener('click', () => {
+    hovering = false;
+    setPaused(!paused);
+    if (paused && compact) align();
+  });
+  viewport.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      setPaused(true);
+      align(event.key === 'ArrowRight' ? 1 : -1);
+    } else if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      control.click();
+    }
+  });
+  viewport.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') { hovering = true; playState(); }
+  });
+  viewport.addEventListener('pointerleave', () => { hovering = false; playState(); });
+  viewport.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = {id:event.pointerId, x:event.clientX, start:cardPosition(), moved:false};
+    viewport.setPointerCapture(event.pointerId);
+    playState();
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const delta = drag.x - event.clientX;
+    if (Math.abs(delta) > 5) drag.moved = true;
+    if (!drag.moved) return;
+    if (compact) track.style.translate = -delta + 'px 0';
+    else positionAt(drag.start + delta / stride);
+  });
+  function release(event) {
+    if (drag?.id !== event.pointerId) return;
+    const {moved,start,x} = drag;
+    drag = null;
+    if (compact && moved) {
+      const current = cardPosition();
+      const distance = x - event.clientX;
+      let target = Math.round(current);
+      if (event.type === 'pointerup' && Math.abs(distance) > 36 && target === Math.round(start)) {
+        target += Math.sign(distance);
+      }
+      track.style.translate = '';
+      positionAt(target);
+      if (!motion.matches) {
+        track.animate([{translate:(target-current)*stride+'px 0'}, {translate:'0px 0'}],
+          {duration:240, easing:'ease-out'});
+      }
+    }
+    if (event.type === 'pointerup' && !moved && event.pointerType !== 'mouse') {
+      setPaused(!paused);
+      if (paused && compact) align();
+    } else {
+      playState();
+    }
+  }
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => {
+    viewport.addEventListener(type, release);
+  });
+  motion.addEventListener('change', () => setPaused(motion.matches));
+  document.addEventListener('visibilitychange', playState);
+  sizeRow();
+  setPaused(paused);
+  const resize = new ResizeObserver(sizeRow);
+  resize.observe(viewport);
+  resize.observe(row);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      playState();
+    }).observe(viewport);
+  }
+}
+startReviews();
