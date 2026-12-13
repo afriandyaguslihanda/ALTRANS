@@ -10,13 +10,14 @@
   <meta property="og:description" content="Pilih mobil, atur tanggal sewa, lalu cek ketersediaan lewat WhatsApp. Kami juga melayani antar jemput di Stasiun Kutoarjo.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
-  <meta property="og:image" content="assets/armada-al-trans.webp">
+  <meta property="og:image" content="assets/armada-al-trans.webp?v=urbanite">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/jakarta.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/roadrage.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=urbanite">
   <noscript><style>.trip,.filters{display:none}.reservation{text-align:center;margin-top:16px}</style></noscript>
   <script src="app.js" defer></script>
+  <script src="pegunungan.js" defer></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -32,6 +33,12 @@
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprites">
+<defs>
+  <!-- Follow the rooflines to mask the small halos around the cutout. -->
+  <clipPath id="garis-atap" clipPathUnits="objectBoundingBox">
+    <path transform="scale(.000460405 .001381215)" d="M0 724V340L190 330L191 300H244L350 203H544L610 175L675 213L710 235L716 253L739 316L753 284L777 270L785 265L785 255L710 253L710 180H800L802 232L817 194Q843 138 871 112Q883 102 896 101Q1070 83 1247 100Q1262 101 1271 108Q1311 138 1345 213L1354 234L1355 185H1435L1434 237L1422 253L1370 254L1376 263L1406 282L1432 237Q1514 193 1572 191Q1685 184 1798 205Q1880 219 1967 299L2024 311L2081 381L2089 500L2172 536V724Z"/>
+  </clipPath>
+</defs>
 <symbol id="i-wa" viewBox="0 0 32 32" stroke="none" fill="currentColor">
     <path d="M19.11 17.93c-.28-.14-1.64-.81-1.89-.9-.25-.09-.43-.14-.61.14-.18.28-.7.9-.86 1.09-.16.18-.32.21-.6.07-.28-.14-1.18-.43-2.25-1.38-.83-.74-1.39-1.66-1.55-1.94-.16-.28-.02-.43.12-.57.13-.13.28-.32.43-.48.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.5-.07-.14-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.46-.16 0-.35-.02-.53-.02s-.48.07-.73.35c-.25.28-.96.94-.96 2.29s.98 2.65 1.11 2.83c.14.18 1.93 2.95 4.68 4.13.66.28 1.18.45 1.58.58.66.21 1.26.18 1.73.11.53-.08 1.64-.67 1.87-1.32.23-.65.23-1.21.16-1.32-.07-.11-.25-.18-.53-.32z"/>
     <path d="M16.02 3C9.38 3 4 8.37 4 15c0 2.64.86 5.07 2.32 7.04L5 29l7.17-1.88A11.9 11.9 0 0016.02 27C22.66 27 28 21.63 28 15S22.66 3 16.02 3zm0 21.82c-2.05 0-4.05-.55-5.79-1.6l-.41-.25-4.25 1.12 1.13-4.14-.27-.43a9.8 9.8 0 01-1.51-5.29c0-5.4 4.41-9.8 9.82-9.8s9.82 4.4 9.82 9.8-4.41 9.79-9.82 9.79z"/>
@@ -85,14 +92,20 @@
       <p>Lepas kunci atau dengan sopir. <span>Antar jemput stasiun dan bandara.</span></p>
     </div>
     <div class="panorama">
-      <img fetchpriority="high" src="assets/armada-al-trans.webp" srcset="assets/armada-al-trans-small.webp 1100w, assets/armada-al-trans.webp 2172w" sizes="(max-width: 699px) 120vw, 100vw" width="2172" height="724" alt="Ilustrasi Honda Brio, Toyota Innova Reborn dan Mitsubishi Xpander AL Trans di depan perbukitan">
+      <div class="scene">
+        <div class="valley" aria-hidden="true">
+          <img class="landscape" fetchpriority="high" src="assets/gunung.webp" srcset="assets/gunung-small.webp 1200w, assets/gunung.webp 2172w" sizes="(max-width:699px) 118vw, 100vw" width="2172" height="724" alt="">
+          <canvas class="terrain" hidden></canvas>
+        </div>
+        <img class="hero-cars" fetchpriority="high" src="assets/armada-al-trans.webp?v=urbanite" srcset="assets/armada-al-trans-small.webp?v=urbanite 1100w, assets/armada-al-trans.webp?v=urbanite 2172w" sizes="(max-width:699px) 102vw, 86vw" width="2172" height="724" alt="Brio RS Urbanite putih, Innova Reborn hitam, dan Xpander putih AL Trans di depan pegunungan">
+      </div>
     </div>
     <div class="reservation wrap">
       <form id="trip" class="trip" aria-label="Cek ketersediaan mobil lewat WhatsApp" action="https://wa.me/6281228541885" target="_blank" rel="noopener">
         <label class="trip-field"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>
               <span class="trip-data"><span class="field-name">Armada</span><select name="unit" id="unit" aria-label="Pilih mobil">
               <option value="">Pilih mobil</option>
-              <option value="brio">Honda Brio</option>
+              <option value="brio" data-label="Brio Urbanite">Honda Brio RS Urbanite</option>
               <option value="calya">Toyota Calya</option>
               <option value="xpander">Mitsubishi Xpander</option>
               <option value="terios">Daihatsu Terios</option>
@@ -148,15 +161,15 @@
       <article class="car" data-category="City Car" data-id="brio">
         <div class="car-img">
           <div class="model brio">
-            <img src="assets/mobil/brio.webp" alt="Honda Brio" loading="lazy">
+            <img src="assets/mobil/brio.webp" alt="Honda Brio RS Urbanite putih dengan atap hitam" loading="lazy">
           </div>
         </div>
         <div class="car-copy">
-          <h3>Honda Brio</h3>
+          <h3>Honda Brio RS Urbanite</h3>
           <div class="properties"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>City Car<span></span><svg class="icon icon-user" aria-hidden="true"><use href="#i-user"/></svg>5 kursi</div>
           <div class="car-foot">
             <div class="fee"><span>Tarif 24 jam</span><strong>Rp300.000</strong></div>
-            <a class="btn order" data-car="brio" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20menyewa%20Honda%20Brio.%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer" aria-label="Pesan Honda Brio lewat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pesan</a>
+            <a class="btn order" data-car="brio" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20menyewa%20Honda%20Brio%20RS%20Urbanite.%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer" aria-label="Pesan Honda Brio RS Urbanite lewat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pesan</a>
           </div>
         </div>
       </article>

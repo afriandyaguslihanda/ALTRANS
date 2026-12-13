@@ -93,7 +93,13 @@ h1 em::before {content:"";position:absolute;inset:-3% -.39em -4% -.31em;z-index:
 h1 span::before {content:"";position:absolute;width:.34em;aspect-ratio:1;top:.018em;left:-.39em;background:var(--yellow);clip-path:polygon(0 73%,0 57%,62% 66%,62% 70%,0 73%,0 0,9% 17%,21% 6%,70% 48%,66% 54%,9% 17%,0 0,60% 0,82% 0,92% 44%,86% 44%,60% 0,0 0)}
 .intro p {font-size:clamp(1rem,1.34vw,1.32rem);font-weight:520;letter-spacing:-.018em;color:#35383c;line-height:1.65}
 .panorama {position:relative;overflow:hidden;margin-top:clamp(-21px,-1.15vw,-7px);z-index:0}
-.panorama img {width:100%;max-width:none;mask-image:linear-gradient(transparent,black 14%)}
+.scene {position:relative;aspect-ratio:3/1;pointer-events:none;user-select:none;isolation:isolate}
+.valley {position:absolute;inset:0;overflow:hidden;mask-image:linear-gradient(transparent,#000 6%)}
+.landscape {width:100%;height:100%}
+.mist {position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;opacity:0}
+.terrain {position:absolute;inset:0;width:100%;height:70.65%}
+.hero-cars {position:absolute;width:86%;left:7%;bottom:1.4%;clip-path:url(#garis-atap)}
+.valley::after {content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#fff1 0%,#eef4ff1a 40%,transparent 71%);pointer-events:none}
 .reservation {position:relative;margin-top:max(-1.4vw,-28px);z-index:2}
 .trip {display:grid;grid-template-columns:1.1fr 1.06fr .84fr 1.07fr auto;align-items:center;gap:0;padding:clamp(20px,1.6vw,30px) clamp(20px,1.8vw,32px);border-radius:19px;background:white;box-shadow:0 15px 44px #14182019,0 3px 8px #14182007;border:1px solid #e7e7e8}
 .trip-field {display:flex;align-items:center;gap:clamp(9px,.85vw,15px);position:relative;padding:1px clamp(14px,1.35vw,28px);min-width:0;cursor:pointer}
@@ -225,7 +231,7 @@ footer {color:#fff;background:#0b1012}
 /* Compact desktop and tablet */
 @media(min-width:2000px){
   .panorama {max-width:2100px;margin-inline:auto}
-  .panorama img {mask-image:linear-gradient(transparent,black 14%),linear-gradient(90deg,transparent,black 5%,black 95%,transparent);mask-composite:intersect}
+  .scene {mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent)}
 }
 @media(max-width:1260px){
   :root {--wrap:91%}
@@ -337,7 +343,7 @@ footer {color:#fff;background:#0b1012}
   h1 {flex-direction:column;gap:.145em;font-size:clamp(3.65rem,19.8vw,7.45rem);margin:.22em 0 .315em;line-height:.85}
   .intro p {font-size:1rem;line-height:1.55;max-width:420px;margin-inline:auto;text-wrap:balance}
   .panorama {margin-top:10px}
-  .panorama img {width:118%;margin-left:-9%}
+  .scene {width:118%;margin-left:-9%;aspect-ratio:3/1.14}
   .reservation {margin-top:-4px}
   .trip {padding:20px;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px;box-shadow:0 12px 34px #0c162d0e,0 2px 10px #0c162d08}
   .trip-field {gap:10px;padding-left:16px;padding-right:0}
