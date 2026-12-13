@@ -26,8 +26,8 @@ document.addEventListener('focusin', event => {
   if (!header.contains(event.target)) showMenu(false);
 });
 
+let activeSection = -1;
 function markPosition() {
-  header.classList.toggle('scrolled', window.scrollY > 4);
   const line = header.offsetHeight + 0.24 * window.innerHeight;
   let current = 0;
   sections.forEach((section, index) => {
@@ -36,6 +36,9 @@ function markPosition() {
   if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) {
     current = sections.length - 1;
   }
+  header.classList.toggle('scrolled', window.scrollY > 4);
+  if (current === activeSection) return;
+  activeSection = current;
   navigation.forEach((link, index) => {
     if (index === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -77,7 +80,12 @@ filters.forEach(filter => {
 
 // All dates refer to Purworejo, even for a customer booking from abroad.
 const form = document.getElementById('trip');
-const {unit, date, duration, service} = form.elements;
+const {unit, date, duration, service, purpose} = form.elements;
+const purposeField = document.getElementById('purpose-field');
+const selfService = document.getElementById('service-self');
+const selfPurpose = document.getElementById('self-purpose');
+const selfQuote = document.getElementById('self-quote');
+selfPurpose.closest('label').hidden = false;
 const dateLabel = document.getElementById('date-label');
 const zone = 'Asia/Jakarta';
 const displayDate = new Intl.DateTimeFormat('id-ID', {
@@ -110,12 +118,27 @@ function whatsappUrl(id, direct = false, packageName = service.value) {
   const model = id ? vehiclesById.get(id) : 'mobil';
   const text = ['Halo AL Trans, saya ingin menyewa ' + model + ' di Purworejo.'];
   if (date.value) text.push('Tanggal sewa: ' + formattedDate());
-  if (!direct || date.value || duration.selectedIndex !== 0) text.push((['Sekali jalan', 'Pulang pergi'].includes(duration.value) ? 'Rute: ' : 'Durasi: ') + duration.value);
-  if (!direct || date.value || duration.selectedIndex !== 0 || service.selectedIndex !== 0 || unit.value === id) text.push('Layanan: ' + packageName);
+  const note = packageName === selfService.value ? purpose.value.trim() : '';
+  const route = ['Sekali jalan', 'Pulang pergi'].includes(duration.value);
+  const includeTrip = !direct || date.value || duration.selectedIndex !== 0 || note;
+  if (includeTrip && (!route || packageName === service.value)) {
+    text.push((route ? 'Rute: ' : 'Durasi: ') + duration.value);
+  }
+  if (includeTrip || service.selectedIndex !== 0 || unit.value === id) text.push('Layanan: ' + packageName);
+  if (note) text.push('Tujuan pemakaian: ' + note);
   text.push('', 'Boleh minta info ketersediaan dan total biayanya? Terima kasih.');
   return form.action + '?text=' + encodeURIComponent(text.join('\n'));
 }
+function updateLinks() {
+  buttons.forEach(link => { link.href = whatsappUrl(link.dataset.car, true); });
+  driverQuote.href = whatsappUrl(unit.value, false, allInService.value);
+  selfQuote.href = whatsappUrl(unit.value, false, selfService.value);
+}
 function updateOptions() {
+  const selfDrive = service.value === selfService.value;
+  purposeField.hidden = purpose.disabled = !selfDrive;
+  form.classList.toggle('self-drive', selfDrive);
+  selfPurpose.value = purpose.value;
   selects.forEach(select => {
     const label = select.previousElementSibling;
     const choice = select.selectedOptions[0];
@@ -127,8 +150,7 @@ function updateOptions() {
     select.title = value;
   });
   dateLabel.textContent = formattedDate() || 'Pilih tanggal';
-  buttons.forEach(link => { link.href = whatsappUrl(link.dataset.car, true); });
-  driverQuote.href = whatsappUrl(unit.value, false, allInService.value);
+  updateLinks();
 }
 date.addEventListener('focus', refreshCalendar);
 date.addEventListener('click', () => {
@@ -141,7 +163,25 @@ service.addEventListener('change', () => {
   if (transfer && duration.value === '1 hari') duration.value = 'Sekali jalan';
   if (!transfer && ['Sekali jalan', 'Pulang pergi'].includes(duration.value)) duration.value = '1 hari';
 });
-form.addEventListener('input', updateOptions);
+// Both lepas kunci entry points share a draft. Keep that text out of all
+// other packages, even when switching back and forth between services.
+function editPurpose(event) {
+  const other = event.target === purpose ? selfPurpose : purpose;
+  other.value = event.target.value;
+  updateLinks();
+}
+form.addEventListener('input', event => {
+  if (event.target === purpose) editPurpose(event);
+  else updateOptions();
+});
+selfPurpose.addEventListener('input', editPurpose);
+selfPurpose.addEventListener('change', editPurpose);
+selfPurpose.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.isComposing) {
+    event.preventDefault();
+    selfQuote.click();
+  }
+});
 form.addEventListener('change', updateOptions);
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -156,6 +196,59 @@ window.addEventListener('pageshow', sync);
 window.addEventListener('focus', sync);
 sync();
 
+
+// Compact service picker. Reuse the same descriptions and WhatsApp links
+// as the desktop accordions, including the customer's current draft.
+function setupServices() {
+  const list = document.querySelector('.service-list');
+  const columns = [...list.querySelectorAll('.service-column')];
+  const rows = Math.max(...columns.map(column => column.childElementCount));
+  const items = Array.from({length: rows}, (_, i) => columns.map(column => column.children[i])).flat().filter(Boolean);
+  const choices = document.createElement('div');
+  choices.className = 'service-choices';
+  choices.setAttribute('role', 'group');
+  choices.setAttribute('aria-label', 'Pilih layanan AL Trans');
+  const controls = items.map((item, index) => {
+    item.id = 'service-info-' + index;
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.setAttribute('aria-controls', item.id);
+    const title = item.querySelector('summary').textContent.trim();
+    const short = item.dataset.short || title;
+    control.setAttribute('aria-label', title.toLowerCase().includes(short.toLowerCase()) ? title : short + ', ' + title);
+    control.setAttribute('aria-expanded', String(item.open));
+    const icon = item.querySelector('.service-icon').cloneNode(true);
+    const label = document.createElement('span');
+    label.textContent = short;
+    control.append(icon,label);
+    control.addEventListener('click', () => {
+      const open = !item.open;
+      items.forEach((panel, i) => {
+        panel.open = open && panel === item;
+        controls[i].setAttribute('aria-expanded', String(panel.open));
+      });
+      if (open) requestAnimationFrame(() => {
+        if (item.open && item.getBoundingClientRect().bottom > window.innerHeight) {
+          item.scrollIntoView({block:'nearest'});
+        }
+      });
+    });
+    item.addEventListener('toggle', () => control.setAttribute('aria-expanded', String(item.open)));
+    choices.append(control);
+    return control;
+  });
+  list.prepend(choices);
+  list.classList.add('compact-ready');
+  list.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !choices.offsetWidth) return;
+    const current = items.findIndex(item => item.open);
+    if (current !== -1) {
+      items[current].open = false;
+      controls[current].focus({preventScroll:true});
+    }
+  });
+}
+setupServices();
 
 // The original service flyer remains accessible as a direct link without JavaScript.
 const poster = document.getElementById('poster');

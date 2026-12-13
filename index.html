@@ -14,10 +14,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/jakarta.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/roadrage.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=xpander">
+  <link rel="stylesheet" href="style.css?v=layanan-hp">
   <noscript><style>.trip,.filters{display:none}.reservation{text-align:center;margin-top:16px}</style></noscript>
-  <script src="app.js?v=ulasan" defer></script>
-  <script src="pegunungan.js" defer></script>
+  <script src="app.js?v=layanan-hp" defer></script>
+  <script src="pegunungan.js?v=paralaks-hp" defer></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -128,7 +128,7 @@
             </label>
         <label class="trip-field"><svg class="icon icon-wheel" aria-hidden="true"><use href="#i-wheel"/></svg>
               <span class="trip-data"><span class="field-name">Layanan</span><select id="service" name="service" aria-label="Jenis layanan">
-              <option data-label="Lepas kunci">Lepas kunci</option>
+              <option id="service-self" data-label="Lepas kunci">Lepas kunci</option>
               <option data-label="Dengan sopir">Dengan sopir</option>
               <option id="service-all-in" data-label="All-in">All-in (driver + BBM)</option>
               <option data-label="Bandara">Antar jemput bandara</option>
@@ -141,6 +141,13 @@
               <option data-label="Rombongan">Perjalanan rombongan</option>
             </select></span><svg class="icon icon-chev" aria-hidden="true"><use href="#i-chev"/></svg>
             </label>
+        <label class="trip-field trip-purpose" id="purpose-field">
+          <svg class="icon icon-loc" aria-hidden="true"><use href="#i-loc"/></svg>
+          <span class="trip-data">
+            <span class="field-name">Tujuan pemakaian</span>
+            <input id="purpose" name="purpose" type="text" autocomplete="off" maxlength="180" placeholder="Misal, ke Jogja" enterkeyhint="done">
+          </span>
+        </label>
         <button class="btn primary enquire" type="submit"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Cek Ketersediaan</button>
       </form>
       <noscript><p>Untuk memesan mobil, <a href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20mobil%20di%20Purworejo.%20Bisa%20dibantu%3F" target="_blank" rel="noopener noreferrer">hubungi AL Trans melalui WhatsApp</a>.</p></noscript>
@@ -300,45 +307,52 @@
         </div>
         <div class="service-list">
           <div class="service-column">
-          <details name="services">
+          <details name="services" data-short="Lepas kunci">
             <summary><span class="service-icon"><svg class="icon icon-key" aria-hidden="true"><use href="#i-key"/></svg></span><span>Sewa mobil lepas kunci</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div><p>Bawa mobil sendiri untuk urusan harian atau liburan keluarga. Sampaikan tujuan dan lama sewa untuk mengetahui pilihan mobil serta syaratnya.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20lepas%20kunci.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
+            <div>
+              <p>Bawa mobil sendiri untuk urusan harian atau liburan keluarga. Sampaikan tujuan dan lama sewa untuk mengetahui pilihan mobil serta syaratnya.</p>
+              <label class="service-purpose" hidden>
+                Tujuan pemakaian
+                <input id="self-purpose" type="text" maxlength="180" placeholder="Misal, wisata ke Jogja" autocomplete="off" enterkeyhint="done">
+              </label>
+              <a class="text-link" id="self-quote" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20lepas%20kunci.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a>
+            </div>
           </details>
-          <details name="services">
+          <details name="services" data-short="Bandara">
             <summary><span class="service-icon"><svg class="icon icon-plane" aria-hidden="true"><use href="#i-plane"/></svg></span><span>Antar jemput bandara</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div><p>Kirim nama bandara, jadwal penerbangan, titik jemput, dan jumlah penumpang agar kami bisa mengatur waktu penjemputan.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20antar%20jemput%20bandara.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
           </details>
-          <details name="services">
+          <details name="services" data-short="Paket wisata">
             <summary><span class="service-icon"><svg class="icon icon-camera" aria-hidden="true"><use href="#i-camera"/></svg></span><span>Paket wisata</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div><p>Sampaikan destinasi, jumlah peserta, dan lama perjalanan. Kami bantu memilih mobil yang sesuai untuk rute wisata Anda.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20paket%20wisata.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
           </details>
-          <details name="services">
+          <details name="services" data-short="Paket wisuda">
             <summary><span class="service-icon"><svg class="icon icon-cap" aria-hidden="true"><use href="#i-cap"/></svg></span><span>Paket wisuda</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div><p>Sampaikan nama kampus, waktu acara, dan jumlah anggota keluarga yang ikut. Kami bantu mengatur perjalanan ke lokasi wisuda.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20paket%20wisuda.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
           </details>
-          <details name="services">
+          <details name="services" data-short="Stasiun">
             <summary><span class="service-icon"><svg class="icon icon-train" aria-hidden="true"><use href="#i-train"/></svg></span><span>Stasiun Kutoarjo</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div><p>Kirim nama kereta, jadwal kedatangan atau keberangkatan, dan tujuan Anda. Kami akan menyepakati titik temu di sekitar stasiun lewat WhatsApp.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20antar%20jemput%20Stasiun%20Kutoarjo.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
           </details>
           </div>
           <div class="service-column">
-          <details name="services">
+          <details name="services" data-short="Dengan sopir">
             <summary><span class="service-icon"><svg class="icon icon-wheel" aria-hidden="true"><use href="#i-wheel"/></svg></span><span>Sewa mobil dengan sopir</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div><p>Pilih sewa dengan sopir atau paket all-in yang sudah termasuk driver dan BBM. Beri tahu kami titik jemput, tujuan, dan tanggal perjalanan untuk mendapatkan penawaran.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20sewa%20mobil%20dengan%20sopir.%20Berapa%20tarif%20sewa%20dengan%20sopir%20dan%20tarif%20paket%20all-in%20termasuk%20BBM%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
           </details>
-          <details name="services">
+          <details name="services" data-short="City tour">
             <summary><span class="service-icon"><svg class="icon icon-city" aria-hidden="true"><use href="#i-city"/></svg></span><span>City tour</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div><p>Ingin berkeliling kota? Sampaikan tempat yang ingin dikunjungi, waktu mulai, dan lokasi pemberhentian terakhir.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20city%20tour.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
           </details>
-          <details name="services">
+          <details name="services" data-short="Dinas">
             <summary><span class="service-icon"><svg class="icon icon-office" aria-hidden="true"><use href="#i-office"/></svg></span><span>Perjalanan dinas</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div><p>Atur transportasi untuk rapat, kunjungan kerja, atau kegiatan kantor. Kirim jadwal dan lokasi yang akan Anda kunjungi.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20perjalanan%20dinas.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
           </details>
-          <details name="services">
+          <details name="services" data-short="Kontrak usaha">
             <summary><span class="service-icon"><svg class="icon icon-contract" aria-hidden="true"><use href="#i-contract"/></svg></span><span>Kontrak usaha</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div><p>Untuk kebutuhan kendaraan operasional, sampaikan jenis mobil, jumlah unit, pola pemakaian, dan jangka waktu kontrak.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20kontrak%20usaha.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
           </details>
-          <details name="services">
+          <details name="services" data-short="Hiace &amp; Elf">
             <summary><span class="service-icon"><svg class="icon icon-bag" aria-hidden="true"><use href="#i-bag"/></svg></span><span>Perjalanan rombongan</span><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div><p>Untuk wisata, acara keluarga, atau perjalanan kantor, pilih Hiace atau Elf. Informasikan jumlah penumpang dan barang bawaan agar kami bisa menyarankan ukuran kendaraan.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20perjalanan%20rombongan.%20Bisa%20dibantu%20untuk%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya lewat WhatsApp</a></div>
           </details>

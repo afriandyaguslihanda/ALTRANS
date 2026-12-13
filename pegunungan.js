@@ -7,6 +7,11 @@
   const photo = scene.querySelector('.landscape');
   let canvas = scene.querySelector('.terrain');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // On phones use independent, composited depth planes. Keep the road and
+  // cars fixed to the page, and never allocate a WebGL or CPU canvas there.
+  const compact = matchMedia('(max-width: 900px), (max-width: 1024px) and (max-height: 540px), (hover: none) and (pointer: coarse)');
+  const nativeScroll = window.CSS && CSS.supports('animation-timeline: scroll(root block)') &&
+    CSS.supports('animation-range: 0px 100px');
   const horizon = .34, edge = .7065;
   const clamp = x => Math.max(0, Math.min(1, x));
   const smooth = x => { x = clamp(x); return x*x*(3 - 2*x); };
@@ -233,15 +238,52 @@
     };
   }
 
+  let mobileView, peaks, fog;
+  function phoneView() {
+    if (!mobileView) {
+      mobileView = document.createElement('div');
+      mobileView.className = 'mountain-window';
+      peaks = photo.cloneNode(false);
+      peaks.className = 'mobile-peaks';
+      fog = document.createElement('div');
+      fog.className = 'mobile-fog';
+      mobileView.append(peaks, fog);
+      photo.after(mobileView);
+      mobileView.classList.toggle('native-scroll', nativeScroll);
+    }
+    mobileView.hidden = false;
+    if (nativeScroll) mobileView.style.setProperty('--travel', range + 'px');
+  }
+
+  // Safari versions without scroll timelines interpolate the same camera
+  // path in a single animation frame, using only compositor transforms.
+  function movePhone(t) {
+    peaks.style.transform = 'perspective(1000px) translate3d('+(-.7*t)+'%,0,'+(155*t)+'px)';
+    fog.style.transform = 'perspective(1000px) translate3d('+(7*t)+'%,0,'+(225*t)+'px)';
+    fog.style.opacity = .32*t;
+  }
+
   let renderer, field, clouds, range, end, frameId=0, lastTime=0, position=0;
   let sourceURL='', dirty=true, stopped=false, lastDrawn=-1;
   function measure() {
     const rect=scene.getBoundingClientRect();
     const top=rect.top+window.scrollY;
     const header=document.getElementById('header').offsetHeight;
-    range=Math.max(160,top-header+.20*rect.height);
+    range=Math.max(160,Math.round(top-header+.20*rect.height));
     end=top-header+edge*rect.height;
     dirty=true;
+    if (reduced.matches) {
+      still();
+      if (mobileView) mobileView.hidden=true;
+      return;
+    }
+    if (compact.matches) {
+      still();
+      phoneView();
+      if (nativeScroll) return;
+    } else if (mobileView) {
+      mobileView.hidden=true;
+    }
     queue();
   }
   function useSoftware() {
@@ -285,10 +327,8 @@
   }
   function render(now) {
     frameId=0;
-    if (reduced.matches || document.hidden || !photo.naturalWidth) {
-      position=0; lastTime=0; still();
-      return;
-    }
+    if (reduced.matches || document.hidden || !photo.naturalWidth ||
+        (compact.matches && nativeScroll)) return;
     if (window.scrollY>end) {
       // Resume from the near end of the path when scrolling back up.
       position=1;
@@ -296,10 +336,16 @@
       return;
     }
     const goal=clamp(window.scrollY/range);
-    const dt=lastTime ? Math.min(52,now-lastTime) : 16;
+    const elapsed = now-lastTime;
+    const dt=lastTime && elapsed<100 ? Math.min(42,elapsed) : 16;
     lastTime=now;
-    position+=(goal-position)*(1-Math.exp(-dt/65));
+    position+=(goal-position)*(1-Math.exp(-dt/(compact.matches ? 48 : 65)));
     if (Math.abs(goal-position)<.001) position=goal;
+    if (compact.matches) {
+      movePhone(position);
+      if (position!==goal) queue();
+      return;
+    }
     if (position===0) { still(); return; }
     if (!dirty && position===goal && position===lastDrawn && !canvas.hidden) return;
     const t=position*(1.45-.45*position);
@@ -317,7 +363,7 @@
     if (position!==goal) queue();
   }
   function queue() {
-    if (!frameId && !stopped) frameId=requestAnimationFrame(render);
+    if (!frameId && (!stopped || compact.matches)) frameId=requestAnimationFrame(render);
   }
   function restore() {
     renderer=null;
@@ -333,11 +379,22 @@
   canvas.addEventListener('webglcontextrestored',restore);
   photo.addEventListener('load',measure);
   document.addEventListener('visibilitychange',measure);
-  reduced.addEventListener('change',measure);
-  window.addEventListener('resize',measure);
+  [compact,reduced].forEach(query=>{
+    if (query.addEventListener) query.addEventListener('change',measure);
+    else query.addListener(measure);
+  });
+  // The mobile URL bar and keyboard resize the viewport during a gesture.
+  // Only recompute the path when the actual hero geometry has changed.
+  if ('ResizeObserver' in window) {
+    const size = new ResizeObserver(measure);
+    for (const el of [scene,document.querySelector('.intro'),document.getElementById('header')]) size.observe(el);
+  } else {
+    window.addEventListener('resize',measure);
+  }
   window.addEventListener('pageshow',measure);
   window.addEventListener('scroll',()=>{
-    if (!reduced.matches && (window.scrollY<=end || position!==1)) queue();
+    if (reduced.matches || (compact.matches && nativeScroll)) return;
+    if (window.scrollY<=end || position!==1) queue();
   },{passive:true});
   document.fonts.ready.then(measure);
   measure();
@@ -345,7 +402,7 @@
   // Prime the texture during idle time, without delaying the first paint.
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(()=>{
-      if (stopped || renderer || reduced.matches || document.hidden ||
+      if (stopped || renderer || compact.matches || reduced.matches || document.hidden ||
           !photo.naturalWidth || window.scrollY>end) return;
       try { prepare(); } catch { still(); }
     });
