@@ -1,493 +1,360 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AL TRANS PURWOREJO | Rental Mobil Profesional</title>
-
-<meta name="description" content="AL TRANS PURWOREJO adalah rental mobil terpercaya di Purworejo. Armada bersih, harga transparan, booking mudah via WhatsApp.">
-<meta name="keywords" content="Rental Mobil Purworejo, Sewa Mobil Purworejo, AL TRANS PURWOREJO">
-
-<style>
-:root{
-  --primary:#facc15;
-  --primary-dark:#eab308;
-  --bg:#fffbea;
-  --text:#0f172a;
-  --card:#ffffff;
-  --glass:rgba(255,255,255,.25);
-}
-
-body.dark{
-  --bg:#020617;
-  --text:#e5e7eb;
-  --card:#020617;
-  --glass:rgba(15,23,42,.7);
-}
-
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text)}
-
-#loader{
-  position:fixed;inset:0;z-index:999;
-  background:#020617;color:#facc15;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:900;letter-spacing:2px;
-}
-
-/* ===== NAVBAR ===== */
-.navbar{
-  position:fixed;top:0;width:100%;z-index:100;
-  background:rgba(2,6,23,.9);
-  backdrop-filter:blur(10px);
-  padding:12px 18px;
-  color:#fff;
-}
-
-.nav-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.nav-brand{
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.rating{
-  font-size:14px;
-  color:#facc15;
-  margin-top:4px;
-}
-
-.nav-toggle{
-  background:#020617;
-  color:#facc15;
-  border:none;
-  padding:6px 10px;
-  border-radius:14px;
-  font-weight:800;
-  cursor:pointer;
-}
-
-.nav-menu{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  margin-top:10px;
-  list-style:none;
-}
-
-.nav-menu a{
-  text-decoration:none;
-  color:#fde68a;
-  font-weight:700;
-  padding:6px 10px;
-  border-radius:12px;
-  background:rgba(250,204,21,.15);
-}
-
-/* ===== HERO ===== */
-.hero{
-  min-height:100vh;
-  padding:140px 20px 80px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
-}
-
-.hero-box{
-  background:var(--glass);
-  backdrop-filter:blur(14px);
-  padding:46px 38px;
-  border-radius:30px;
-  max-width:700px;
-  animation:fadeUp 1s;
-}
-
-.logo{width:200px;margin-bottom:18px}
-
-.hero h1{font-size:38px;font-weight:900}
-.hero p{margin:14px 0 24px;font-size:18px}
-
-.cta{
-  background:#020617;
-  color:#facc15;
-  border:none;
-  padding:20px 40px;
-  border-radius:30px;
-  font-weight:900;
-  cursor:pointer;
-}
-
-.stats{
-  margin-top:36px;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  gap:18px;
-}
-
-.stat{
-  background:var(--card);
-  padding:22px;
-  border-radius:22px;
-  box-shadow:0 18px 40px rgba(0,0,0,.15);
-}
-
-.container{
-  max-width:1100px;
-  margin:auto;
-  padding:90px 20px;
-}
-
-.alt{background:#fff7cc}
-body.dark .alt{background:#020617}
-
-h2{text-align:center;font-size:34px;margin-bottom:46px}
-
-/* ===== ARMADA ===== */
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:22px;
-}
-.gallery img{
-  width:100%;
-  border-radius:26px;
-  transition:.4s;
-  box-shadow:0 18px 40px rgba(0,0,0,.18);
-}
-.gallery img:hover{transform:scale(1.08)}
-
-/* ===== HARGA ===== */
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:26px;
-}
-.card{
-  background:var(--card);
-  padding:34px;
-  border-radius:26px;
-  box-shadow:0 22px 45px rgba(0,0,0,.14);
-  text-align:center;
-}
-.price{
-  font-size:20px;
-  font-weight:900;
-  color:var(--primary-dark);
-}
-
-/* ===== TESTIMONI ===== */
-.slider{text-align:center;max-width:700px;margin:auto}
-.slide{display:none;font-style:italic;font-size:18px}
-.slide.active{display:block;animation:fadeUp .8s}
-
-/* ===== MAP ===== */
-.map{
-  width:100%;
-  height:340px;
-  border-radius:26px;
-  border:;
-}
-
-/* ===== FLOATING WA ===== */
-.wa-float{
-  position:fixed;
-  right:24px;
-  bottom:24px;
-  width:66px;
-  height:66px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#2ee675,#1fa855);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  z-index:200;
-
-  /* 3D depth */
-  box-shadow:
-    0 8px 18px rgba(0,0,0,.35),
-    inset 0 -4px 8px rgba(0,0,0,.25),
-    inset 0 4px 6px rgba(255,255,255,.35);
-
-  animation:waFloat 4s ease-in-out infinite;
-  transition:.35s cubic-bezier(.4,0,.2,1);
-}
-  @keyframes waFloat{
-  0%{
-    transform:translateY(0) rotateX(0) rotateY(0);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AL Trans | Sewa Mobil Purworejo &amp; Kutoarjo 24 Jam</title>
+  <meta name="description" content="Rental mobil di Purworejo dan Kutoarjo. Pilih Brio, Calya, Xpander, Terios, Avanza, Innova Reborn, Hiace atau Elf. Lepas kunci, dengan sopir dan antar jemput stasiun.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="AL Trans | Sewa Mobil Purworejo">
+  <meta property="og:description" content="Pilih mobil, atur tanggal sewa, lalu cek ketersediaan lewat WhatsApp. Kami juga melayani antar jemput di Stasiun Kutoarjo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:image" content="assets/armada-al-trans.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/jakarta.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/jakarta-i.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.trip,.filters{display:none}.reservation{text-align:center;margin-top:16px}</style></noscript>
+  <script src="app.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"AutoRental",
+    "name":"AL Trans Sewa Mobil Purworejo",
+    "telephone":"+6281228541885",
+    "openingHours":"Mo-Su 00:00-23:59",
+    "address":{"@type":"PostalAddress","streetAddress":"Argo Peni, Kutoarjo","addressLocality":"Purworejo","addressRegion":"Jawa Tengah","postalCode":"54211","addressCountry":"ID"},
+    "sameAs":["https://www.instagram.com/sewamobilpurworejo_/"],
+    "hasMap":"https://www.google.com/maps/search/?api=1&query=AL+TRANS+SEWA+MOBIL+PURWOREJO&query_place_id=ChIJp9BbUQDBei4RM4mM9Hs95jA"
   }
-  50%{
-    transform:translateY(-10px) rotateX(12deg) rotateY(-10deg);
-  }
-  100%{
-    transform:translateY(0) rotateX(0) rotateY(0);
-  }
-    .wa-float:hover{
-  transform:
-    translateY(-6px)
-    rotateX(18deg)
-    rotateY(-14deg)
-    scale(1.12);
-  box-shadow:
-    0 18px 40px rgba(0,0,0,.45),
-    inset 0 -6px 10px rgba(0,0,0,.35),
-    inset 0 6px 8px rgba(255,255,255,.4);
-.wa-float svg{
-  animation:iconPulse 2s infinite;
-}
-
-@keyframes iconPulse{
-  50%{transform:scale(1.1)}
-
-}
-
-
-footer{
-  background:#020617;
-  color:#fde68a;
-  text-align:center;
-  padding:26px;
-}
-
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(30px)}
-  to{opacity:1;transform:none}
-}
-@keyframes pulse{50%{transform:scale(1.12)}}
-
-@media(min-width:769px){
-  .nav-menu{justify-content:flex-end}
-}
-/* ===== SUPER COMPACT MAP (MOBILE FIRST) ===== */
-.map-wrapper{
-  position:relative;
-  width:100%;
-  aspect-ratio: 16 / 6;   /* DESKTOP: tipis & elegan */
-  border-radius:18px;
-  overflow:hidden;
-  box-shadow:0 10px 22px rgba(0,0,0,.22);
-}
-
-.map-wrapper iframe{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  border:0;
-}
-
-/* HP */
-@media(max-width:768px){
-  .map-wrapper{
-    aspect-ratio: 16 / 10; /* PALING IDEAL DI HP */
-  }
-}
-  .wa-btn{
-  display:inline-block;
-  margin:18px auto;
-  padding:14px 26px;
-  background:#020617;
-  color:#facc15;
-  font-weight:900;
-  border-radius:26px;
-  text-decoration:none;
-  box-shadow:0 10px 30px rgba(0,0,0,.25);
-}
-@media(max-width:768px){
-  .nav-menu{
-    flex-wrap:wrap;
-    justify-content:center;
-  }
-  @media(max-width:768px){
-  .hero h1{font-size:28px}
-  .hero p{font-size:16px}
-
-}
-
-
-</style>
+  </script>
 </head>
-
 <body>
-
-<div id="loader">AL TRANS</div>
-
-<nav class="navbar">
-  <div class="nav-top">
-    <div>
-      <div class="nav-brand">AL TRANS PURWOREJO</div>
-      <div class="rating">★★★★★ 4.9 (120+ Google Review)</div>
-    </div>
-    <button class="nav-toggle" id="darkToggle">🌙</button>
-  </div>
-
-  <ul class="nav-menu">
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#armada">Armada</a></li>
-    <li><a href="#harga">Harga</a></li>
-    <li><a href="#" id="chatMenu">Chat</a></li>
-  </ul>
-</nav>
-<a href="https://wa.me/6281228541885?text=Halo%20AL%20TRANS%20PURWOREJO,%20saya%20ingin%20booking%20mobil"
-   target="_blank"
-   class="wa-btn">
-   💬 Chat Admin Sekarang
-</a>
-
-<section id="hero" class="hero">
-  <div class="hero-box">
-    <img src="bg/ALTRANS.png" class="logo">
-    <h1>RENTAL MOBIL PURWOREJO</h1>
-    <p>Armada Bersih • Driver Berpengalaman • Booking Mudah</p>
-    <button class="cta" id="waBtn">Chat Admin Sekarang</button>
-
-    <div class="stats">
-      <div class="stat"><h3>500+</h3><span>Perjalanan</span></div>
-      <div class="stat"><h3>100%</h3><span>Kepuasan</span></div>
-      <div class="stat"><h3>24/7</h3><span>WhatsApp</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="armada" class="container">
-  <h2>Armada Spesial</h2>
-  <div class="gallery">
-    <img src="bg/brio.jpg">
-    <img src="bg/xpander.jpg">
-    <img src="bg/innovaa.jpg">
-    <img src="bg/haice.jpg">
-  </div>
-</section>
-
-<section id="harga" class="container alt">
-  <h2>Lepas Kunci</h2>
-  <div class="cards">
-    <div class="card"><h3>Brio/Calya</h3><p class="price">Rp300K/24 Jam</p></div>
-    <div class="card"><h3>Xpander/Terios</h3><p class="price">Rp350K/24 Jam</p></div>
-    <div class="card"><h3>Innova Reborn</h3><p class="price">Rp550/Day</p></div>
-    <div class="card"><h3>Hiace</h3><p class="price">By Request</p></div>
-  </div>
-</section>
-
-<section class="container">
-  <h2>Testimoni</h2>
-  <div class="slider">
-    <div class="slide active">"Mobil bersih & nyaman." – Budi</div>
-    <div class="slide">"Admin fast respon, mantap!" – Sari</div>
-    <div class="slide">"Sangat direkomendasikan." – Bowo</div>
-    <div class="slide">"Harga Terjangkau, thx gan." – Hafiz</div>
-
-  </div>
-</section>
-
-<section class="container alt">
-  <h2>Lokasi Kami</h2>
-
-  <div class="map-wrapper">
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d63259.893651204955!2d109.84608355820312!3d-7.7106646999999935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sal%20trans%20sewa%20mobil%20purworejo!5e0!3m2!1sen!2sid!4v1769536305747!5m2!1sen!2sid"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-  </div>
-
-  <div style="text-align:center;margin-top:14px">
-    <a href="https://maps.app.goo.gl/PASTE_LINK_MAPS_KAMU"
-       target="_blank"
-       class="nav-menu a">
-    </a>
-  </div>
-</section>
-
-<div class="wa-float" id="waFloat">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="#fff">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprites">
+<symbol id="i-wa" viewBox="0 0 32 32" stroke="none" fill="currentColor">
     <path d="M19.11 17.93c-.28-.14-1.64-.81-1.89-.9-.25-.09-.43-.14-.61.14-.18.28-.7.9-.86 1.09-.16.18-.32.21-.6.07-.28-.14-1.18-.43-2.25-1.38-.83-.74-1.39-1.66-1.55-1.94-.16-.28-.02-.43.12-.57.13-.13.28-.32.43-.48.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.5-.07-.14-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.46-.16 0-.35-.02-.53-.02s-.48.07-.73.35c-.25.28-.96.94-.96 2.29s.98 2.65 1.11 2.83c.14.18 1.93 2.95 4.68 4.13.66.28 1.18.45 1.58.58.66.21 1.26.18 1.73.11.53-.08 1.64-.67 1.87-1.32.23-.65.23-1.21.16-1.32-.07-.11-.25-.18-.53-.32z"/>
     <path d="M16.02 3C9.38 3 4 8.37 4 15c0 2.64.86 5.07 2.32 7.04L5 29l7.17-1.88A11.9 11.9 0 0016.02 27C22.66 27 28 21.63 28 15S22.66 3 16.02 3zm0 21.82c-2.05 0-4.05-.55-5.79-1.6l-.41-.25-4.25 1.12 1.13-4.14-.27-.43a9.8 9.8 0 01-1.51-5.29c0-5.4 4.41-9.8 9.82-9.8s9.82 4.4 9.82 9.8-4.41 9.79-9.82 9.79z"/>
-  </svg>
-</div>
-
-
+  </symbol>
+<symbol id="i-loc" viewBox="0 0 24 24"><path d="M19.5 10c0 5.55-7.5 12-7.5 12S4.5 15.55 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.65"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="m4.5 10 1.56-4.27A2.5 2.5 0 0 1 8.41 4h7.18a2.5 2.5 0 0 1 2.35 1.73L19.5 10m-15 0 1-.5h13l1 .5M5 10l-2.25 2.19A2.1 2.1 0 0 0 2 13.8V19a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-5.2a2.1 2.1 0 0 0-.75-1.61L19 10M2 9h2m16 0h2M6 14h2m8 0h2"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M7.4 2v5m9.2-5v5M3.5 10H21m-13.6 4h.2m4.2 0h.2m4.3 0h.2m-9.1 3.5h.2m4.2 0h.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6.8V12l3.6 2.3"/></symbol>
+<symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="2.2"/><path d="M2.75 11c5.85-3 12.65-3 18.5 0M3 13a9 9 0 0 1 7.4 8M21 13a9 9 0 0 0-7.4 8"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21V19a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v2"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M9.5 11A6.5 6.5 0 1 1 13 14.5L10.5 17H8v2.5H5.5V22H2v-3.5Z"/><circle cx="16.8" cy="7" r="1" fill="currentColor"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 6h14M5 11h14m-7-5v5m-4 3.5h.3m7.4 0h.3M8 18l-3 4m11-4 3 4M7 20.5h10"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2m-6 4v6m6-6v6M7 20v2m10-2v2"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.7" y="2.7" width="18.6" height="18.6" rx="5.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.5" r=".7" fill="currentColor"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.4 3c.7 0 1.2.4 1.4 1.1l1.1 3.7c.2.7.1 1.2-.5 1.7l-1.6 1.2a14.8 14.8 0 0 0 5.5 5.5l1.2-1.6c.5-.6 1-.7 1.7-.5l3.7 1.1c.7.2 1.1.7 1.1 1.4V20c0 .8-.6 1.5-1.5 1.5C10 20.8 3.2 14 2.5 4.5 2.45 3.7 3.2 3 4 3Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="m12 1.8 3.36 6.64 7.45 1.04-5.4 5.16 1.3 7.28L12 18.5l-6.71 3.42 1.3-7.28-5.4-5.16 7.45-1.04Z"/></symbol>
+<symbol id="i-google" viewBox="0 0 24 24" stroke="none"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.08 5.08 0 0 1-2.2 3.34v2.76h3.57c2.08-1.92 3.27-4.74 3.27-8.11z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.12a6.6 6.6 0 0 1 0-4.24V7.04H2.18a11.03 11.03 0 0 0 0 9.92l3.66-2.84z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.6 10.6 0 0 0 12 1a11 11 0 0 0-9.82 6.04l3.66 2.84C6.71 7.28 9.14 5.36 12 5.36z"/></symbol>
+</svg>
+<a class="skip" href="#utama">Lewati navigasi</a>
+<header class="header" id="header">
+  <div class="nav-wrap wrap">
+    <a href="#beranda" class="brand" aria-label="AL Trans, beranda"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 34" fill="none" role="img" aria-label="AL Trans" class="wordmark"><g transform="translate(7) skewX(-11)"><g fill="#e21c29">
+  <path fill-rule="evenodd" d="M0 32 17.5 2H32L39.5 32H28.2L27.2 26.7H14.1L11.3 32ZM17.8 19.3H25.9L23.7 9.2Z"/>
+  <path d="M42.6 2H53L50 23.5H68L66.8 32H38.4Z"/>
+</g><g fill="currentColor">
+  <path d="M71 2H104L102.9 10.4H91.6L88.6 32H78.1L81.1 10.4H69.8Z"/>
+  <path fill-rule="evenodd" d="M106.1 2H129.7Q140 2 138.6 11L138.2 14.4Q137.6 20 131 21.1L137 32H125.3L120.5 22H114L112.6 32H102ZM115 14.8H125.3Q127.3 14.8 127.7 12.3L127.9 11.3Q128.1 9.4 125.9 9.4H115.7Z"/>
+  <path fill-rule="evenodd" d="M137 32 154.5 2H169L176.5 32H165.2L164.2 26.7H151.1L148.3 32ZM154.8 19.3H162.9L160.7 9.2Z"/>
+  <path d="M180.6 2H192.9L203 19.9L205.5 2H215.7L211.5 32H200L189.1 13.2L186.5 32H176.4Z"/>
+  <path d="M251 2 250 9.6H230.5Q228 9.6 227.8 11.3T230.2 13.2L241.9 13.5Q250.9 13.8 249.5 22.4L249.3 24.1Q248.2 32 239.1 32H214.9L216 24.4H236Q238.8 24.4 239.1 22.5T236.8 20.5L225.4 20.2Q215.9 20 217.2 11.5L217.5 9.6Q218.7 2 227.7 2Z"/>
+</g></g></svg></a>
+    <nav id="nav" aria-label="Navigasi utama">
+      <a href="#beranda" aria-current="location">Beranda</a>
+      <a href="#armada">Armada</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#ulasan">Ulasan</a>
+      <a href="#lokasi">Lokasi</a>
+    </nav>
+    <a class="btn primary chat" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20mobil%20di%20Purworejo.%20Bisa%20dibantu%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg><span><span class="chat-prefix">Chat </span>WhatsApp</span></a>
+    <button type="button" id="toggle" class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+</header>
+<main id="utama">
+  <section class="hero" id="beranda" aria-labelledby="headline">
+    <div class="intro">
+      <div class="eyebrow centered"><span>Kutoarjo, Jawa Tengah</span><span class="sep"></span><span>Buka 24 Jam</span></div>
+      <h1 id="headline">Sewa Mobil <em>Purworejo</em></h1>
+      <p>Lepas kunci atau dengan sopir. <span>Bisa antar jemput di Stasiun Kutoarjo.</span></p>
+    </div>
+    <div class="panorama">
+      <img fetchpriority="high" src="assets/armada-al-trans.webp" srcset="assets/armada-al-trans-small.webp 1100w, assets/armada-al-trans.webp 2172w" sizes="(max-width: 699px) 120vw, 100vw" width="2172" height="724" alt="Ilustrasi Honda Brio, Toyota Innova Reborn dan Mitsubishi Xpander AL Trans di depan perbukitan">
+    </div>
+    <div class="reservation wrap">
+      <form id="trip" class="trip" aria-label="Cek ketersediaan mobil lewat WhatsApp" action="https://wa.me/6281228541885" target="_blank" rel="noopener">
+        <label class="trip-field"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>
+              <span class="trip-data"><span class="field-name">Armada</span><select name="unit" id="unit" aria-label="Pilih mobil">
+              <option value="">Pilih mobil</option>
+              <option value="brio">Honda Brio</option>
+              <option value="calya">Toyota Calya</option>
+              <option value="xpander">Mitsubishi Xpander</option>
+              <option value="terios">Daihatsu Terios</option>
+              <option value="avanza">Toyota Avanza</option>
+              <option value="innova-reborn">Toyota Innova Reborn</option>
+              <option value="hiace">Toyota Hiace</option>
+              <option value="elf">Isuzu Elf</option>
+            </select></span><svg class="icon icon-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </label>
+        <label class="trip-field"><svg class="icon icon-calendar" aria-hidden="true"><use href="#i-calendar"/></svg>
+              <span class="trip-data"><span class="field-name">Tanggal sewa</span><span class="date-value" id="date-label">Pilih tanggal</span><input type="date" id="date" aria-label="Tanggal mulai sewa" name="date"></span><svg class="icon icon-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </label>
+        <label class="trip-field"><svg class="icon icon-clock" aria-hidden="true"><use href="#i-clock"/></svg>
+              <span class="trip-data"><span class="field-name">Durasi</span><select id="duration" name="duration" aria-label="Durasi sewa">
+              <option>1 hari</option><option>2 hari</option><option>3 hari</option><option>4 hari</option><option>5 hari</option><option>6 hari</option><option>7 hari</option><option>8 hari</option><option>9 hari</option><option>10 hari</option><option>11 hari</option><option>12 hari</option><option>13 hari</option><option>14 hari</option><option>Lebih dari 14 hari</option>
+            </select></span><svg class="icon icon-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </label>
+        <label class="trip-field"><svg class="icon icon-wheel" aria-hidden="true"><use href="#i-wheel"/></svg>
+              <span class="trip-data"><span class="field-name">Layanan</span><select id="service" name="service" aria-label="Jenis layanan">
+              <option>Lepas kunci</option><option>Dengan sopir</option><option>Antar jemput</option>
+            </select></span><svg class="icon icon-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </label>
+        <button class="btn primary enquire" type="submit"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Cek Ketersediaan</button>
+      </form>
+      <noscript><p>Untuk memesan mobil, <a href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20mobil%20di%20Purworejo.%20Bisa%20dibantu%3F" target="_blank" rel="noopener noreferrer">hubungi AL Trans melalui WhatsApp</a>.</p></noscript>
+    </div>
+  </section>
+  <section class="fleet section wrap" id="armada" aria-labelledby="fleet-title">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Armada kami</div>
+        <h2 id="fleet-title">Pilihan <em>mobil</em></h2>
+      </div>
+      <div role="group" class="filters" aria-label="Filter jenis mobil">
+        <button type="button" data-category="Semua" aria-pressed="true">Semua</button>
+        <button type="button" data-category="City Car" aria-pressed="false">City Car</button>
+        <button type="button" data-category="MPV" aria-pressed="false">MPV</button>
+        <button type="button" data-category="SUV" aria-pressed="false">SUV</button>
+        <button type="button" data-category="Minibus" aria-pressed="false">Minibus</button>
+      </div>
+    </div>
+    <span id="result-count" class="sr-only" role="status"></span>
+    <div id="list" class="fleet-grid">
+      <article class="car" data-category="City Car" data-id="brio">
+        <div class="car-img">
+          <div class="model brio">
+            <img src="assets/mobil/brio.webp" alt="Honda Brio" loading="lazy">
+          </div>
+        </div>
+        <div class="car-copy">
+          <h3>Honda Brio</h3>
+          <div class="properties"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>City Car<span></span><svg class="icon icon-user" aria-hidden="true"><use href="#i-user"/></svg>5 kursi</div>
+          <div class="car-foot">
+            <div class="fee"><span>Tarif 24 jam</span><strong>Rp300.000</strong></div>
+            <a class="btn order" data-car="brio" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20menyewa%20Honda%20Brio.%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer" aria-label="Pesan Honda Brio lewat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pesan</a>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-category="MPV" data-id="calya">
+        <div class="car-img">
+          <div class="model calya sheet">
+            <img src="assets/mobil/koleksi.webp" alt="Toyota Calya" loading="lazy">
+          </div>
+        </div>
+        <div class="car-copy">
+          <h3>Toyota Calya</h3>
+          <div class="properties"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>MPV<span></span><svg class="icon icon-user" aria-hidden="true"><use href="#i-user"/></svg>7 kursi</div>
+          <div class="car-foot">
+            <div class="fee"><span>Tarif 24 jam</span><strong>Rp300.000</strong></div>
+            <a class="btn order" data-car="calya" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20menyewa%20Toyota%20Calya.%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer" aria-label="Pesan Toyota Calya lewat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pesan</a>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-category="MPV" data-id="xpander">
+        <div class="car-img">
+          <div class="model xpander">
+            <img src="assets/mobil/xpander.webp" alt="Mitsubishi Xpander" loading="lazy">
+          </div>
+        </div>
+        <div class="car-copy">
+          <h3>Mitsubishi Xpander</h3>
+          <div class="properties"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>MPV<span></span><svg class="icon icon-user" aria-hidden="true"><use href="#i-user"/></svg>7 kursi</div>
+          <div class="car-foot">
+            <div class="fee"><span>Tarif 24 jam</span><strong>Rp350.000</strong></div>
+            <a class="btn order" data-car="xpander" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20menyewa%20Mitsubishi%20Xpander.%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer" aria-label="Pesan Mitsubishi Xpander lewat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pesan</a>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-category="SUV" data-id="terios">
+        <div class="car-img">
+          <div class="model terios sheet">
+            <img src="assets/mobil/koleksi.webp" alt="Daihatsu Terios" loading="lazy">
+          </div>
+        </div>
+        <div class="car-copy">
+          <h3>Daihatsu Terios</h3>
+          <div class="properties"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>SUV<span></span><svg class="icon icon-user" aria-hidden="true"><use href="#i-user"/></svg>7 kursi</div>
+          <div class="car-foot">
+            <div class="fee"><span>Tarif 24 jam</span><strong>Rp350.000</strong></div>
+            <a class="btn order" data-car="terios" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20menyewa%20Daihatsu%20Terios.%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer" aria-label="Pesan Daihatsu Terios lewat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pesan</a>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-category="MPV" data-id="avanza">
+        <div class="car-img">
+          <div class="model avanza sheet">
+            <img src="assets/mobil/koleksi.webp" alt="Toyota Avanza" loading="lazy">
+          </div>
+        </div>
+        <div class="car-copy">
+          <h3>Toyota Avanza</h3>
+          <div class="properties"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>MPV<span></span><svg class="icon icon-user" aria-hidden="true"><use href="#i-user"/></svg>7 kursi</div>
+          <div class="car-foot">
+            <div class="fee"><span>Tarif sewa</span><strong>Tanya harga</strong></div>
+            <a class="btn order" data-car="avanza" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20menyewa%20Toyota%20Avanza.%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer" aria-label="Pesan Toyota Avanza lewat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pesan</a>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-category="MPV" data-id="innova-reborn">
+        <div class="car-img">
+          <div class="model innova-reborn">
+            <img src="assets/mobil/innova-reborn.webp" alt="Toyota Innova Reborn" loading="lazy">
+          </div>
+        </div>
+        <div class="car-copy">
+          <h3>Toyota Innova Reborn</h3>
+          <div class="properties"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>MPV<span></span><svg class="icon icon-user" aria-hidden="true"><use href="#i-user"/></svg>7 kursi</div>
+          <div class="car-foot">
+            <div class="fee"><span>Tarif 24 jam</span><strong>Rp550.000</strong></div>
+            <a class="btn order" data-car="innova-reborn" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20menyewa%20Toyota%20Innova%20Reborn.%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer" aria-label="Pesan Toyota Innova Reborn lewat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pesan</a>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-category="Minibus" data-id="hiace">
+        <div class="car-img">
+          <div class="model hiace">
+            <img src="assets/mobil/hiace.webp" alt="Toyota Hiace" loading="lazy">
+          </div>
+        </div>
+        <div class="car-copy">
+          <h3>Toyota Hiace</h3>
+          <div class="properties"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>Minibus<span></span><svg class="icon icon-bag" aria-hidden="true"><use href="#i-bag"/></svg>Rombongan</div>
+          <div class="car-foot">
+            <div class="fee"><span>Tarif sewa</span><strong>Tanya harga</strong></div>
+            <a class="btn order" data-car="hiace" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20menyewa%20Toyota%20Hiace.%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer" aria-label="Pesan Toyota Hiace lewat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pesan</a>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-category="Minibus" data-id="elf">
+        <div class="car-img">
+          <div class="model elf sheet">
+            <img src="assets/mobil/koleksi.webp" alt="Isuzu Elf" loading="lazy">
+          </div>
+        </div>
+        <div class="car-copy">
+          <h3>Isuzu Elf</h3>
+          <div class="properties"><svg class="icon icon-car" aria-hidden="true"><use href="#i-car"/></svg>Minibus<span></span><svg class="icon icon-bag" aria-hidden="true"><use href="#i-bag"/></svg>Rombongan</div>
+          <div class="car-foot">
+            <div class="fee"><span>Tarif sewa</span><strong>Tanya harga</strong></div>
+            <a class="btn order" data-car="elf" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20menyewa%20Isuzu%20Elf.%20Boleh%20minta%20info%20harga%20dan%20ketersediaannya%3F" target="_blank" rel="noopener noreferrer" aria-label="Pesan Isuzu Elf lewat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pesan</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="terms">Harga tertera adalah tarif awal lepas kunci. Konfirmasikan tarif dan ketersediaan melalui WhatsApp. Warna dan tipe mobil dapat berbeda dari ilustrasi.</p>
+  </section>
+  <section class="services section" id="layanan" aria-labelledby="services-title">
+    <div class="wrap split">
+      <div class="service-visual">
+        <img src="assets/layanan-kutoarjo.webp" width="1200" height="960" loading="lazy" alt="Ilustrasi serah terima kunci mobil di Kutoarjo">
+      </div>
+      <div class="service-copy">
+        <div class="eyebrow">Layanan AL Trans</div>
+        <h2 id="services-title">Pilihan <em>sewa</em></h2>
+        <div class="service-list">
+          <details name="services" open>
+            <summary><svg class="icon icon-key" aria-hidden="true"><use href="#i-key"/></svg>Lepas kunci<svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div><p>Bawa mobil sendiri untuk urusan harian atau liburan keluarga. Sampaikan tujuan dan lama sewa agar kami bisa menjelaskan syarat serta pilihan unitnya.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20lepas%20kunci.%20Boleh%20minta%20informasi%20selengkapnya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya layanan ini</a></div>
+          </details>
+          <details name="services" >
+            <summary><svg class="icon icon-wheel" aria-hidden="true"><use href="#i-wheel"/></svg>Sewa dengan sopir<svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div><p>Kami menjemput Anda di lokasi yang disepakati. Kirim rute perjalanan dan jumlah penumpang untuk mendapatkan penawaran sewa dengan sopir.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20sewa%20dengan%20sopir.%20Boleh%20minta%20informasi%20selengkapnya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya layanan ini</a></div>
+          </details>
+          <details name="services" >
+            <summary><svg class="icon icon-train" aria-hidden="true"><use href="#i-train"/></svg>Antar jemput Stasiun Kutoarjo<svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div><p>Sampaikan nama kereta, jadwal kedatangan atau keberangkatan, dan tujuan Anda. Kami akan menyepakati titik temu di sekitar stasiun lewat WhatsApp.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20antar%20jemput%20Stasiun%20Kutoarjo.%20Boleh%20minta%20informasi%20selengkapnya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya layanan ini</a></div>
+          </details>
+          <details name="services" >
+            <summary><svg class="icon icon-bag" aria-hidden="true"><use href="#i-bag"/></svg>Perjalanan rombongan<svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div><p>Untuk wisata, acara keluarga, atau perjalanan kantor, pilih Hiace atau Elf. Informasikan jumlah penumpang dan barang bawaan agar kami bisa menyarankan ukuran kendaraan.</p><a class="text-link" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20tertarik%20dengan%20layanan%20perjalanan%20rombongan.%20Boleh%20minta%20informasi%20selengkapnya%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>Tanya layanan ini</a></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="reviews section wrap" id="ulasan" aria-labelledby="review-title">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Ulasan Google</div>
+        <h2 id="review-title">Kata <em>pelanggan</em></h2>
+      </div>
+      <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=AL+TRANS+SEWA+MOBIL+PURWOREJO&amp;query_place_id=ChIJp9BbUQDBei4RM4mM9Hs95jA" target="_blank" rel="noopener noreferrer" aria-label="4,9 dari 5 berdasarkan 62 ulasan di Google Maps">
+        <svg class="icon icon-google" aria-hidden="true"><use href="#i-google"/></svg><strong>4,9</strong><span class="stars" aria-hidden="true"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span><span>62 ulasan</span>
+      </a>
+    </div>
+    <div class="notes">
+      <figure>
+        <span class="stars" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
+        <blockquote>“mobil bersih dan nyaman, admin fast respon.”</blockquote>
+        <figcaption>Ganang Ragil</figcaption>
+      </figure>
+      <figure>
+        <span class="stars" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
+        <blockquote>“Driver-nya juga sangat ramah, komunikatif, dan paham rute dengan baik.”</blockquote>
+        <figcaption>kris hard</figcaption>
+      </figure>
+      <figure>
+        <span class="stars" aria-label="5 dari 5 bintang"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg></span>
+        <blockquote>“pelayanan owner-nya ramah, mobilnya beragam, harga juga cocok.”</blockquote>
+        <figcaption>haliza Putri</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="contact section" id="lokasi" aria-labelledby="contact-title">
+    <div class="wrap contact-columns">
+      <div>
+        <div class="eyebrow">Lokasi &amp; kontak</div>
+        <h2 id="contact-title">AL Trans <em>Purworejo</em></h2>
+        <address><svg class="icon icon-loc" aria-hidden="true"><use href="#i-loc"/></svg><span>Argo Peni, Kutoarjo, Kabupaten Purworejo,<br>Jawa Tengah 54211</span></address>
+        <p><svg class="icon icon-clock" aria-hidden="true"><use href="#i-clock"/></svg>Buka 24 jam setiap hari</p>
+        <div class="actions">
+          <a class="btn primary" href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20mobil%20di%20Purworejo.%20Bisa%20dibantu%3F" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg>0812 2854 1885</a>
+          <a class="btn outline" href="https://www.google.com/maps/search/?api=1&amp;query=AL+TRANS+SEWA+MOBIL+PURWOREJO&amp;query_place_id=ChIJp9BbUQDBei4RM4mM9Hs95jA" target="_blank" rel="noopener noreferrer"><svg class="icon icon-loc" aria-hidden="true"><use href="#i-loc"/></svg>Google Maps</a>
+        </div>
+      </div>
+      <a href="https://www.instagram.com/sewamobilpurworejo_/" target="_blank" rel="noopener noreferrer" class="ig" aria-label="Lihat Instagram @sewamobilpurworejo_">
+        <img src="assets/profil.webp" loading="lazy" width="82" height="82" alt="Logo AL Trans">
+        <div><span>Instagram AL Trans</span><strong>@sewamobilpurworejo_</strong></div><svg class="icon icon-ig" aria-hidden="true"><use href="#i-ig"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
 <footer>
-© 2026 AL TRANS PURWOREJO • Rental Mobil Profesional
+  <div class="wrap foot">
+    <a href="#beranda" class="brand" aria-label="AL Trans, kembali ke beranda"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 34" fill="none" role="img" aria-label="AL Trans" class="wordmark"><g transform="translate(7) skewX(-11)"><g fill="#e21c29">
+  <path fill-rule="evenodd" d="M0 32 17.5 2H32L39.5 32H28.2L27.2 26.7H14.1L11.3 32ZM17.8 19.3H25.9L23.7 9.2Z"/>
+  <path d="M42.6 2H53L50 23.5H68L66.8 32H38.4Z"/>
+</g><g fill="currentColor">
+  <path d="M71 2H104L102.9 10.4H91.6L88.6 32H78.1L81.1 10.4H69.8Z"/>
+  <path fill-rule="evenodd" d="M106.1 2H129.7Q140 2 138.6 11L138.2 14.4Q137.6 20 131 21.1L137 32H125.3L120.5 22H114L112.6 32H102ZM115 14.8H125.3Q127.3 14.8 127.7 12.3L127.9 11.3Q128.1 9.4 125.9 9.4H115.7Z"/>
+  <path fill-rule="evenodd" d="M137 32 154.5 2H169L176.5 32H165.2L164.2 26.7H151.1L148.3 32ZM154.8 19.3H162.9L160.7 9.2Z"/>
+  <path d="M180.6 2H192.9L203 19.9L205.5 2H215.7L211.5 32H200L189.1 13.2L186.5 32H176.4Z"/>
+  <path d="M251 2 250 9.6H230.5Q228 9.6 227.8 11.3T230.2 13.2L241.9 13.5Q250.9 13.8 249.5 22.4L249.3 24.1Q248.2 32 239.1 32H214.9L216 24.4H236Q238.8 24.4 239.1 22.5T236.8 20.5L225.4 20.2Q215.9 20 217.2 11.5L217.5 9.6Q218.7 2 227.7 2Z"/>
+</g></g></svg></a>
+    <small>© <span id="year">2026</span> AL Trans Sewa Mobil Purworejo</small>
+    <div class="social">
+      <a href="tel:+6281228541885" aria-label="Telepon AL Trans"><svg class="icon icon-phone" aria-hidden="true"><use href="#i-phone"/></svg></a>
+      <a href="https://wa.me/6281228541885?text=Halo%20AL%20Trans%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20mobil%20di%20Purworejo.%20Bisa%20dibantu%3F" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <a href="https://www.instagram.com/sewamobilpurworejo_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram AL Trans"><svg class="icon icon-ig" aria-hidden="true"><use href="#i-ig"/></svg></a>
+    </div>
+  </div>
 </footer>
-
-<script>
-const phone = "6281228541885";
-const waLink = `https://wa.me/6281228541885?text=Halo%20AL%20TRANS%20PURWOREJO,%20saya%20ingin%20booking%20mobil`;
-
-/* Loader */
-window.onload = ()=>document.getElementById("loader").style.display="none";
-
-/* WhatsApp */
-document.getElementById("waBtn").onclick =
-document.getElementById("waFloat").onclick =
-document.getElementById("chatMenu").onclick =
-()=>window.open(waLink,"_blank");
-
-/* Testimoni slider */
-let i=0,slides=document.querySelectorAll(".slide");
-setInterval(()=>{
-  slides[i].classList.remove("active");
-  i=(i+1)%slides.length;
-  slides[i].classList.add("active");
-},3500);
-
-/* Dark mode */
-const toggle=document.getElementById("darkToggle");
-if(localStorage.getItem("mode")==="dark"){
-  document.body.classList.add("dark");
-  toggle.innerHTML="☀️";
-}
-toggle.onclick=()=>{
-  document.body.classList.toggle("dark");
-  const dark=document.body.classList.contains("dark");
-  localStorage.setItem("mode",dark?"dark":"light");
-  toggle.innerHTML=dark?"☀️":"🌙";
-};
-  /* ===== PARALLAX FLOATING WHATSAPP ===== */
-const wa = document.getElementById("waFloat");
-
-/* Desktop: mouse */
-document.addEventListener("mousemove", e=>{
-  const x = (window.innerWidth / 2 - e.clientX) / 25;
-  const y = (window.innerHeight / 2 - e.clientY) / 25;
-
-  wa.style.transform = `
-    translateY(-6px)
-    rotateX(${y}deg)
-    rotateY(${x}deg)
-    scale(1.05)
-  `;
-});
-
-/* Reset saat mouse keluar */
-document.addEventListener("mouseleave", ()=>{
-  wa.style.transform = "";
-});
-
-/* Mobile: gyro */
-if (window.DeviceOrientationEvent) {
-  window.addEventListener("deviceorientation", e => {
-    const x = e.gamma / 6;
-    const y = e.beta / 10;
-
-    wa.style.transform = `
-      translateY(-6px)
-      rotateX(${y}deg)
-      rotateY(${x}deg)
-      scale(1.05)
-    `;
-  });
-}
-
-</script>
-
 </body>
 </html>
