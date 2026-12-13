@@ -108,7 +108,7 @@ function whatsappUrl(id, direct = false) {
   const model = id ? vehiclesById.get(id) : 'mobil';
   const text = ['Halo AL Trans, saya ingin menyewa ' + model + ' di Purworejo.'];
   if (date.value) text.push('Tanggal sewa: ' + formattedDate());
-  if (!direct || date.value || duration.selectedIndex !== 0) text.push('Durasi: ' + duration.value);
+  if (!direct || date.value || duration.selectedIndex !== 0) text.push((['Sekali jalan', 'Pulang pergi'].includes(duration.value) ? 'Rute: ' : 'Durasi: ') + duration.value);
   if (!direct || date.value || duration.selectedIndex !== 0 || service.selectedIndex !== 0 || unit.value === id) text.push('Layanan: ' + service.value);
   text.push('', 'Boleh minta info ketersediaan dan total biayanya? Terima kasih.');
   return form.action + '?text=' + encodeURIComponent(text.join('\n'));
@@ -116,9 +116,11 @@ function whatsappUrl(id, direct = false) {
 function updateOptions() {
   selects.forEach(select => {
     const label = select.previousElementSibling;
-    const value = select.selectedOptions[0].textContent.trim();
+    const choice = select.selectedOptions[0];
+    const value = choice.textContent.trim();
     label.textContent = select === unit && unit.value ? value.replace(/^\S+\s+/, '') : value;
     if (select === duration && value === 'Lebih dari 14 hari') label.textContent = '15+ hari';
+    if (choice.dataset.label) label.textContent = choice.dataset.label;
     label.classList.toggle('long', label.textContent.length > 11);
     select.title = value;
   });
@@ -130,6 +132,11 @@ date.addEventListener('click', () => {
   if (date.showPicker) {
     try { date.showPicker(); } catch { /* The native date field still works on iOS and in embedded browsers. */ }
   }
+});
+service.addEventListener('change', () => {
+  const transfer = service.value.startsWith('Antar jemput');
+  if (transfer && duration.value === '1 hari') duration.value = 'Sekali jalan';
+  if (!transfer && ['Sekali jalan', 'Pulang pergi'].includes(duration.value)) duration.value = '1 hari';
 });
 form.addEventListener('input', updateOptions);
 form.addEventListener('change', updateOptions);
@@ -145,4 +152,18 @@ function sync() {
 window.addEventListener('pageshow', sync);
 window.addEventListener('focus', sync);
 sync();
+
+
+// The original service flyer remains accessible as a direct link without JavaScript.
+const poster = document.getElementById('poster');
+const posterLink = document.getElementById('poster-link');
+if (poster.showModal) {
+  posterLink.addEventListener('click', event => {
+    event.preventDefault();
+    poster.showModal();
+  });
+  poster.addEventListener('click', event => {
+    if (event.target === poster) poster.close();
+  });
+}
 
